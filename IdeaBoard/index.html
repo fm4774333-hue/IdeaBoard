@@ -1,109 +1,109 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IdeaBoard – Digital Whiteboard</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6fb">
+  <title>IdeaBoard – Dein kreativer Arbeitsbereich</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body data-theme="light">
-
-<header class="topbar">
-    <div class="brand">
-        <span class="logo">✳</span>
-        <div>
-            <h1>IdeaBoard</h1>
-            <p>Your creative workspace</p>
-        </div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">✳</span><div><strong>IdeaBoard</strong><small>Dein kreativer Workspace</small></div></div>
+    <div class="title-wrap"><input id="boardTitle" class="board-title" value="Mein Studienprojekt" aria-label="Name des Arbeitsbereichs"><span id="statusText" class="save-status">● Lokal gespeichert</span></div>
+    <div class="top-actions">
+      <select id="workspaceSelect" class="workspace-select" aria-label="Arbeitsbereich auswählen"></select>
+      <button id="newWorkspaceBtn" class="button ghost">＋ Bereich</button>
+      <select id="themeSelect" class="theme-select" aria-label="Board-Design"><option value="light">☀️ Hell</option><option value="dark">🌙 Dunkel</option><option value="ocean">🌊 Ocean</option><option value="sunset">🌅 Sunset</option><option value="lavender">💜 Lavender</option></select>
+      <button id="presentationBtn" class="button ghost">▶ Präsentieren</button>
+      <button id="teamBtn" class="button ghost">↗ Team</button>
+      <button id="exportBtn" class="button primary">PDF exportieren</button>
     </div>
+  </header>
 
-    <div class="board-title">
-        <input id="boardName" value="Mein Studienprojekt">
-        <span class="save-status" id="saveStatus">● Gespeichert</span>
+  <nav class="toolbar" aria-label="Werkzeuge">
+    <div class="tool-group">
+      <button id="addNoteBtn" class="tool" title="Notiz erstellen"><span class="tool-icon">▤</span><span>Notiz</span></button>
+      <button id="addShapeBtn" class="tool" title="Form erstellen"><span class="tool-icon">◇</span><span>Form</span></button>
+      <button id="addImageBtn" class="tool" title="Bild hochladen"><span class="tool-icon">▧</span><span>Bild</span></button>
+      <button id="mindmapBtn" class="tool" title="Mindmap erstellen"><span class="tool-icon">✣</span><span>Mindmap</span></button>
     </div>
-
-    <div class="header-actions">
-        <select id="themeSelect" class="theme-select">
-            <option value="light">☀️ Light</option>
-            <option value="dark">🌙 Dark</option>
-            <option value="ocean">🌊 Ocean</option>
-            <option value="sunset">🌅 Sunset</option>
-        </select>
-
-        <button class="add-button" id="addNote">
-            + Neue Notiz
-        </button>
+    <span class="toolbar-separator"></span>
+    <div class="tool-group">
+      <button id="connectBtn" class="tool" title="Elemente verbinden"><span class="tool-icon">↗</span><span>Verbinden</span></button>
+      <select id="connectionStyle" class="connection-style" aria-label="Verbindungsart"><option value="arrow">Pfeil</option><option value="line">Linie</option><option value="dashed">Gestrichelt</option><option value="double">Doppelpfeil</option></select>
     </div>
-</header>
-
-<main class="workspace">
-
-    <aside class="toolbar">
-        <button id="addNoteTool" title="Notiz hinzufügen">📝</button>
-        <button id="addText" title="Text hinzufügen">T</button>
-
-        <div class="tool-divider"></div>
-
-        <button id="connectNotes" title="Notizen verbinden">↗</button>
-
-        <div class="tool-divider"></div>
-
-        <button id="zoomIn" title="Vergrößern">＋</button>
-        <button id="zoomOut" title="Verkleinern">－</button>
-        <button id="resetZoom" title="Zoom zurücksetzen">⌂</button>
-
-        <div class="tool-divider"></div>
-
-        <button id="clearBoard" title="Board leeren">🗑️</button>
-    </aside>
-
-    <section class="board-area" id="boardArea">
-        <div class="board" id="board">
-
-            <svg id="connections">
-                <defs>
-                    <marker id="arrowHead"
-                        markerWidth="10"
-                        markerHeight="10"
-                        refX="8"
-                        refY="3"
-                        orient="auto">
-                        <path d="M0,0 L0,6 L9,3 Z"
-                            fill="#7165dc"/>
-                    </marker>
-                </defs>
-            </svg>
-
-            <div class="welcome-card">
-                <span>✦ WELCOME TO IDEABOARD</span>
-                <h2>Your ideas.<br>Your creativity.</h2>
-                <p>
-                    Create notes, connect thoughts and
-                    develop new ideas. Your digital
-                    workspace starts here.
-                </p>
-            </div>
-
-        </div>
-    </section>
-
-    <div class="zoom-indicator" id="zoomIndicator">
-        100 %
+    <span class="toolbar-separator"></span>
+    <div class="tool-group zoom-tools">
+      <button id="zoomOutBtn" class="tool compact" title="Verkleinern">−</button><span id="zoomLabel" class="zoom-label">100%</span><button id="zoomInBtn" class="tool compact" title="Vergrößern">＋</button><button id="resetViewBtn" class="tool compact" title="Ansicht zurücksetzen">⌂</button>
     </div>
+    <div class="toolbar-spacer"></div>
+    <span class="toolbar-tip">Tipp: Bilder mit Strg + V einfügen</span>
+    <button id="clearBoardBtn" class="tool danger-tool" title="Arbeitsbereich leeren">⌫</button>
+  </nav>
 
-    <div class="connection-hint" id="connectionHint">
-        Wähle zwei Notizen aus, um sie zu verbinden.
+  <main id="boardViewport" class="board-viewport">
+    <div id="board" class="board">
+      <svg id="connections" class="connections" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#8278df"/></marker>
+          <marker id="arrowstart" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M10 0 L0 4 L10 8 Z" fill="#8278df"/></marker>
+        </defs>
+      </svg>
+      <section id="emptyHint" class="empty-hint"><div class="empty-icon">✦</div><h2>Deine Ideen beginnen hier</h2><p>Erstelle Notizen, verbinde Gedanken und entwickle gemeinsam neue Ideen.</p><button id="emptyAddBtn" class="button primary">＋ Erste Notiz erstellen</button></section>
     </div>
+  </main>
 
-</main>
+  <div id="connectionHint" class="connection-hint">Wähle zwei Elemente aus, die du miteinander verbinden möchtest.</div>
+  <div id="zoomBadge" class="zoom-badge">100%</div>
+  <button id="presentationExit" class="presentation-exit">✕ Präsentation beenden <span>Esc</span></button>
+  <footer class="footer"><span>IdeaBoard © 2026</span><span>Made for creative minds ✦</span></footer>
 
-<footer>
-    <span>IdeaBoard © 2026</span>
-    <span>Made for creative minds</span>
-</footer>
+  <input id="imageInput" type="file" accept="image/*" hidden>
 
-<script src="script.js"></script>
+  <dialog id="shapeDialog" class="dialog">
+    <div class="dialog-head"><div><span class="eyebrow">BOARD-ELEMENTE</span><h2>Form hinzufügen</h2></div><button class="icon-button" data-close="shapeDialog">✕</button></div>
+    <p>Wähle eine Form, die deine Idee hervorhebt.</p>
+    <div class="shape-options">
+      <button class="shape-option" data-shape="rect"><span class="shape-preview rect-preview"></span><b>Rechteck</b></button>
+      <button class="shape-option" data-shape="circle"><span class="shape-preview circle-preview"></span><b>Kreis</b></button>
+      <button class="shape-option" data-shape="diamond"><span class="shape-preview diamond-preview"></span><b>Raute</b></button>
+    </div>
+  </dialog>
 
+  <dialog id="teamDialog" class="dialog wide-dialog">
+    <div class="dialog-head"><div><span class="eyebrow">ZUSAMMENARBEIT</span><h2>Team-Modus verbinden</h2></div><button class="icon-button" data-close="teamDialog">✕</button></div>
+    <p>Verbinde deinen Arbeitsbereich mit Firebase Realtime Database. Andere Personen können mit derselben Konfiguration und Board-ID beitreten.</p>
+    <label class="field-label" for="firebaseConfig">Firebase-Konfiguration (JSON)</label>
+    <textarea id="firebaseConfig" class="config-input" rows="6" placeholder='{"apiKey":"...","authDomain":"...","databaseURL":"https://...firebaseio.com","projectId":"...","appId":"..."}'></textarea>
+    <label class="field-label" for="teamRoom">Gemeinsame Board-ID</label><input id="teamRoom" class="text-input" placeholder="z. B. studienprojekt-team">
+    <div class="dialog-actions"><button id="disconnectTeamBtn" class="button ghost">Trennen</button><button id="connectTeamBtn" class="button primary">Verbinden</button></div>
+    <p class="small-note">Sicherheit: Richte in Firebase passende Datenbankregeln ein. Für einen öffentlichen Teamzugang solltest du zusätzlich Anmeldung und Zugriffsrechte ergänzen. Die Firebase-Web-Konfiguration ist kein Admin-Schlüssel.</p>
+    <p id="teamMessage" class="team-message" aria-live="polite"></p>
+  </dialog>
+
+  <template id="noteTemplate">
+    <article class="board-item note-card style-sticky">
+      <div class="note-top drag-handle"><span class="drag-grip">⠿</span><span class="note-type-label">IDEA NOTE</span><button class="item-menu" type="button" title="Designoptionen">•••</button><button class="delete-item" type="button" title="Notiz löschen">×</button></div>
+      <input class="note-heading" type="text" placeholder="Überschrift deiner Idee">
+      <textarea class="note-body" placeholder="Schreibe deine Gedanken hier auf ..."></textarea>
+      <div class="note-checklist" hidden><label><input type="checkbox"><span>Ersten Schritt ergänzen</span></label><label><input type="checkbox"><span>Zweiten Schritt ergänzen</span></label><button class="add-check-item" type="button">＋ Punkt hinzufügen</button></div>
+      <div class="note-meta"><button class="vote-button" type="button" title="Für diese Idee abstimmen">♡ <span class="vote-count">0</span></button><select class="task-status" aria-label="Aufgabenstatus"><option value="open">○ Offen</option><option value="progress">◷ In Arbeit</option><option value="done">✓ Erledigt</option></select><span class="note-meta-spacer"></span><span class="note-design-indicator">Sticky</span></div>
+      <div class="note-editor">
+        <label class="design-label">DESIGN<select class="style-select" aria-label="Notizdesign"><option value="sticky">Classic Sticky</option><option value="rounded">Rounded Card</option><option value="minimal">Minimal</option><option value="glass">Glass</option><option value="checklist">Checklist</option><option value="heading">Heading</option><option value="dark">Dark Card</option><option value="gradient">Gradient</option></select></label>
+        <label class="design-label">FARBE<input class="color-input" type="color" value="#fff1a8" title="Notizfarbe"></label>
+      </div>
+    </article>
+  </template>
+
+  <template id="shapeTemplate"><article class="board-item shape-item"><div class="shape-inner"><textarea class="shape-text" placeholder="Dein Text"></textarea></div><button class="delete-item shape-delete" type="button" title="Form löschen">×</button></article></template>
+  <template id="imageTemplate"><article class="board-item image-item"><div class="image-top drag-handle"><span class="drag-grip">⠿</span><input class="image-caption" placeholder="Bildbeschreibung"><button class="delete-item" type="button" title="Bild löschen">×</button></div><img class="board-image" alt="Hochgeladenes Bild"></article></template>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
