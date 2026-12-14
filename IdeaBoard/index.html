@@ -1,87 +1,169 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f6fb">
-  <title>IdeaBoard – Dein kreativer Arbeitsbereich</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f6f7fb">
+  <title>IdeaBoard – Dein kreativer Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
 </head>
 <body data-theme="light">
+  <section id="welcomeIntro" class="welcome-intro" aria-label="Willkommen bei IdeaBoard" aria-modal="true" role="dialog">
+    <div class="intro-backdrop-orb orb-one"></div><div class="intro-backdrop-orb orb-two"></div>
+    <div class="welcome-top"><a class="welcome-brand" href="#" aria-label="IdeaBoard"><span class="welcome-brand-mark">✳</span><span>IdeaBoard</span></a><span class="welcome-edition">YOUR CREATIVE SPACE · 2026</span></div>
+    <div class="welcome-content">
+      <div class="welcome-copy">
+        <div class="welcome-pill"><span></span> DEIN KREATIVER WORKSPACE</div>
+        <h1>Große Ideen<br>beginnen <em>hier.</em></h1>
+        <p>Ein freier Platz für deine Gedanken. Sammle Inspiration, verbinde Ideen und mach aus deinem nächsten Einfall etwas Besonderes.</p>
+        <div class="welcome-actions"><button id="enterBoardBtn" class="welcome-primary" type="button">Workspace betreten <span>↗</span></button><button id="introQuickNoteBtn" class="welcome-secondary" type="button">＋ Direkt eine Idee notieren</button></div>
+        <div class="welcome-trust"><span>✦</span> Deine Ideen. Dein Tempo. Dein Board.</div>
+      </div>
+      <div class="welcome-art" aria-hidden="true">
+        <div class="art-glow"></div><div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+        <div class="art-window"><div class="art-window-top"><span></span><span></span><span></span><b>MY CREATIVE SPACE</b></div><div class="art-window-body"><div class="art-side-line"></div><div class="art-note art-note-main"><small>01 / BIG THOUGHT</small><strong>Was wäre,<br>wenn …?</strong><span>✳</span></div><div class="art-note art-note-yellow"><small>INSPIRATION</small><strong>Think<br>different.</strong></div><div class="art-note art-note-blue"><span>✦</span><strong>Neue Wege<br>entdecken</strong></div><div class="art-mini-card"><i></i><i></i><i></i><b>IDEAS IN MOTION</b></div><div class="art-connector"></div></div></div>
+        <div class="art-floating-label label-top">✦ THINK BIG</div><div class="art-floating-label label-bottom">IDEAS → ACTION</div>
+      </div>
+    </div>
+    <div class="welcome-bottom"><span>MADE FOR CURIOUS MINDS</span><button id="skipIntroBtn" type="button">Überspringen <span>→</span></button></div>
+  </section>
   <header class="topbar">
-    <div class="brand"><span class="brand-mark">✳</span><div><strong>IdeaBoard</strong><small>Dein kreativer Workspace</small></div></div>
-    <div class="title-wrap"><input id="boardTitle" class="board-title" value="Mein Studienprojekt" aria-label="Name des Arbeitsbereichs"><span id="statusText" class="save-status">● Lokal gespeichert</span></div>
+    <a class="brand" href="#" aria-label="IdeaBoard"><span class="brand-mark">✳</span><span class="brand-copy"><strong>IdeaBoard</strong><small>YOUR CREATIVE SPACE</small></span></a>
+    <div class="top-divider"></div>
+    <div class="workspace-heading"><span class="eyebrow">AKTUELLER WORKSPACE</span><input id="boardTitle" class="board-title" value="Mein Studienprojekt" aria-label="Name des Arbeitsbereichs"><span id="statusText" class="save-status"><i></i> Lokal gespeichert</span></div>
     <div class="top-actions">
-      <select id="workspaceSelect" class="workspace-select" aria-label="Arbeitsbereich auswählen"></select>
-      <button id="newWorkspaceBtn" class="button ghost">＋ Bereich</button>
-      <select id="themeSelect" class="theme-select" aria-label="Board-Design"><option value="light">☀️ Hell</option><option value="dark">🌙 Dunkel</option><option value="ocean">🌊 Ocean</option><option value="sunset">🌅 Sunset</option><option value="lavender">💜 Lavender</option></select>
-      <button id="presentationBtn" class="button ghost">▶ Präsentieren</button>
-      <button id="teamBtn" class="button ghost">↗ Team</button>
-      <button id="exportBtn" class="button primary">PDF exportieren</button>
+      <select id="workspaceSelect" class="workspace-select" aria-label="Workspace wechseln"></select>
+      <button id="newWorkspaceBtn" class="new-workspace" title="Neuen Workspace erstellen">＋</button>
+      <details class="more-menu">
+        <summary aria-label="Weitere Einstellungen">•••</summary>
+        <div class="menu-panel">
+          <div class="menu-caption">WORKSPACE</div>
+          <label class="menu-label" for="themeSelect">Darstellung</label>
+          <select id="themeSelect" class="menu-select"><option value="light">☀ Hell</option><option value="dark">☾ Dunkel</option><option value="ocean">◈ Ocean</option><option value="sunset">◉ Sunset</option><option value="lavender">✦ Lavender</option></select>
+          <button id="presentationBtn" class="menu-action">▷ Präsentationsmodus</button>
+          <button id="focusMenuBtn" class="menu-action">◉ Fokus-Ansicht öffnen</button>
+          <button id="replayIntroBtn" class="menu-action">✦ Intro erneut ansehen</button>
+          <button id="teamBtn" class="menu-action">↗ Team verbinden</button>
+          <button id="exportBtn" class="menu-action">↓ Als PDF exportieren</button>
+          <div class="menu-caption menu-caption-bottom">ANSICHT & TOOLS</div>
+          <button id="connectBtn" class="menu-action">⌁ Elemente verbinden</button>
+          <label class="menu-label" for="connectionStyle">Verbindungslinie</label>
+          <select id="connectionStyle" class="menu-select"><option value="arrow">Pfeil</option><option value="line">Linie</option><option value="dashed">Gestrichelt</option><option value="double">Doppelpfeil</option></select>
+          <div class="zoom-menu"><button id="zoomOutBtn" class="mini-button">−</button><span id="zoomLabel">100%</span><button id="zoomInBtn" class="mini-button">＋</button><button id="resetViewBtn" class="mini-button">↺</button></div>
+          <button id="clearBoardBtn" class="menu-action danger-action">⌫ Workspace leeren</button>
+        </div>
+      </details>
     </div>
   </header>
 
-  <nav class="toolbar" aria-label="Werkzeuge">
-    <div class="tool-group">
-      <button id="addNoteBtn" class="tool" title="Notiz erstellen"><span class="tool-icon">▤</span><span>Notiz</span></button>
-      <button id="addShapeBtn" class="tool" title="Form erstellen"><span class="tool-icon">◇</span><span>Form</span></button>
-      <button id="addImageBtn" class="tool" title="Bild hochladen"><span class="tool-icon">▧</span><span>Bild</span></button>
-      <button id="mindmapBtn" class="tool" title="Mindmap erstellen"><span class="tool-icon">✣</span><span>Mindmap</span></button>
-    </div>
-    <span class="toolbar-separator"></span>
-    <div class="tool-group">
-      <button id="connectBtn" class="tool" title="Elemente verbinden"><span class="tool-icon">↗</span><span>Verbinden</span></button>
-      <select id="connectionStyle" class="connection-style" aria-label="Verbindungsart"><option value="arrow">Pfeil</option><option value="line">Linie</option><option value="dashed">Gestrichelt</option><option value="double">Doppelpfeil</option></select>
-    </div>
-    <span class="toolbar-separator"></span>
-    <div class="tool-group zoom-tools">
-      <button id="zoomOutBtn" class="tool compact" title="Verkleinern">−</button><span id="zoomLabel" class="zoom-label">100%</span><button id="zoomInBtn" class="tool compact" title="Vergrößern">＋</button><button id="resetViewBtn" class="tool compact" title="Ansicht zurücksetzen">⌂</button>
-    </div>
-    <div class="toolbar-spacer"></div>
-    <span class="toolbar-tip">Tipp: Bilder mit Strg + V einfügen</span>
-    <button id="clearBoardBtn" class="tool danger-tool" title="Arbeitsbereich leeren">⌫</button>
-  </nav>
+  <main class="app-main">
+    <section class="dashboard-intro">
+      <div class="intro-copy">
+        <div class="eyebrow intro-eyebrow"><span class="live-dot"></span> DEIN IDEENRAUM</div>
+        <h1>Alles beginnt mit <span>einer Idee.</span></h1>
+        <p>Denke frei. Halte Gedanken fest. Mach aus Ideen etwas Großes.</p>
+      </div>
+      <div class="dashboard-side">
+        <div class="stat-card"><span class="stat-icon">✦</span><div><strong id="noteCount">0</strong><small>Elemente auf dem Board</small></div></div>
+        <div class="dashboard-date">IDEAS IN PROGRESS <span>✳</span></div>
+      </div>
+    </section>
 
-  <main id="boardViewport" class="board-viewport">
-    <div id="board" class="board">
-      <svg id="connections" class="connections" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#8278df"/></marker>
-          <marker id="arrowstart" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M10 0 L0 4 L10 8 Z" fill="#8278df"/></marker>
-        </defs>
-      </svg>
-      <section id="emptyHint" class="empty-hint"><div class="empty-icon">✦</div><h2>Deine Ideen beginnen hier</h2><p>Erstelle Notizen, verbinde Gedanken und entwickle gemeinsam neue Ideen.</p><button id="emptyAddBtn" class="button primary">＋ Erste Notiz erstellen</button></section>
-    </div>
+    <section class="insight-strip" aria-label="Projektfortschritt">
+      <div class="insight-title"><span class="insight-icon">◒</span><div><strong>Dein Fortschritt</strong><small id="progressCaption">Deine Ideen nehmen Form an.</small></div></div>
+      <div class="progress-track" role="progressbar" aria-label="Erledigte Aufgaben" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div>
+      <div class="progress-numbers"><strong id="progressPercent">0%</strong><span><b id="doneCount">0</b> von <b id="taskCount">0</b> erledigt</span></div>
+      <div class="insight-divider"></div>
+      <div class="mini-stat"><span class="mini-stat-dot open-dot"></span><strong id="openCount">0</strong><small>Offen</small></div>
+      <div class="mini-stat"><span class="mini-stat-dot working-dot"></span><strong id="workingCount">0</strong><small>In Arbeit</small></div>
+      <div class="mini-stat"><span class="mini-stat-dot done-dot"></span><strong id="doneMiniCount">0</strong><small>Erledigt</small></div>
+      <button id="celebrateBtn" class="celebrate-button" type="button" title="Fortschritt feiern">✦ Feiern</button>
+    </section>
+
+    <section class="board-shell">
+      <div class="board-toolbar">
+        <div class="toolbar-heading"><span class="toolbar-dot"></span><strong>Dein Board</strong><span class="toolbar-subtitle">Dein Raum zum Denken</span></div>
+        <div class="toolbar-actions">
+          <input id="boardSearch" class="board-search" type="search" placeholder="⌕ Notizen suchen …" aria-label="Notizen suchen">
+          <button id="focusBtn" class="action-button" type="button" title="Notizen im Fokus ansehen"><span>◉</span> Fokus</button>
+          <button id="sprintBtn" class="action-button sprint-toolbar-button" type="button" title="Einen Creative Sprint starten"><span>⚡</span> Sprint</button>
+          <button id="randomIdeaBtn" class="action-button" type="button" title="Eine kreative Idee starten"><span>✧</span> Idee würfeln</button>
+          <button id="addNoteBtn" class="action-button action-primary"><span>＋</span> Neue Notiz</button>
+          <button id="addImageBtn" class="action-button"><span>▧</span> Bild</button>
+          <button id="mindmapBtn" class="action-button"><span>✣</span> Mindmap</button>
+        </div>
+      </div>
+      <div id="boardViewport" class="board-viewport">
+        <div id="board" class="board">
+          <svg id="connections" class="connections" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#8278df"/></marker>
+              <marker id="arrowstart" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto"><path d="M10 0 L0 4 L10 8 Z" fill="#8278df"/></marker>
+            </defs>
+          </svg>
+          <section id="emptyHint" class="empty-hint">
+            <div class="empty-icon">✳</div>
+            <h2>Hier ist Platz für deine Ideen.</h2>
+            <p>Starte mit einer Notiz oder bringe deine Gedanken mit einer Mindmap in Verbindung.</p>
+            <button id="emptyAddBtn" class="action-button action-primary">＋ Erste Notiz erstellen</button>
+          </section>
+        </div>
+      </div>
+    </section>
   </main>
 
+  <div id="focusOverlay" class="focus-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="focusHeading">
+    <div class="focus-card">
+      <div class="focus-top"><span class="focus-kicker">IDEABOARD · FOKUS</span><button id="focusClose" class="focus-close" type="button" aria-label="Fokus schließen">×</button></div>
+      <div class="focus-counter" id="focusCounter">1 / 1</div>
+      <h2 id="focusHeading">Deine Idee</h2>
+      <p id="focusText">Wähle eine Notiz aus, um sie hier zu betrachten.</p>
+      <div class="focus-meta"><span id="focusStatus">○ Offen</span><span id="focusVotes">♡ 0 Stimmen</span></div>
+      <div class="focus-controls"><button id="focusPrev" type="button">← Zurück</button><button id="focusNext" type="button">Weiter →</button></div>
+      <p class="focus-hint">Mit ← und → wechseln · Esc zum Schließen</p>
+    </div>
+  </div>
+  <div id="sprintOverlay" class="sprint-overlay" hidden aria-modal="true" role="dialog" aria-labelledby="sprintTitle">
+    <section class="sprint-card">
+      <div class="sprint-card-top"><span class="sprint-kicker"><span>⚡</span> IDEABOARD CREATIVE LAB</span><button id="sprintClose" class="sprint-close" type="button" aria-label="Sprint schließen">×</button></div>
+      <div class="sprint-layout">
+        <div class="sprint-main">
+          <div class="sprint-overline">DEIN KREATIV-MOMENT</div>
+          <h2 id="sprintTitle">Weniger grübeln.<br><em>Mehr erschaffen.</em></h2>
+          <p class="sprint-intro">Eine kleine Challenge, volle Konzentration und ein frischer Blick auf dein Projekt.</p>
+          <div class="sprint-challenge"><span class="sprint-challenge-label">DEINE CHALLENGE</span><strong id="sprintPrompt">Denk an eine Lösung, die niemand erwarten würde.</strong><button id="newSprintPrompt" type="button">↻ Neue Challenge</button></div>
+          <label class="sprint-note-label" for="sprintIdeaInput">DEIN GEDANKE</label>
+          <textarea id="sprintIdeaInput" placeholder="Schreib alles auf, was dir einfällt. Es muss noch nicht perfekt sein …"></textarea>
+        </div>
+        <aside class="sprint-clock-panel">
+          <div class="sprint-clock-caption">ZEIT FÜR NEUE IDEEN</div>
+          <div class="sprint-clock" id="sprintClock">05:00</div>
+          <div class="sprint-clock-track"><span id="sprintClockProgress"></span></div>
+          <label class="sprint-duration-label" for="sprintDuration">SPRINT-LÄNGE</label>
+          <select id="sprintDuration"><option value="300">5 Minuten</option><option value="600">10 Minuten</option><option value="900">15 Minuten</option></select>
+          <div class="sprint-clock-actions"><button id="sprintStart" class="sprint-start" type="button">▶ Sprint starten</button><button id="sprintReset" class="sprint-reset" type="button" title="Timer zurücksetzen">↺</button></div>
+          <p id="sprintStatus" class="sprint-status" aria-live="polite">Bereit? Deine Zeit beginnt, wenn du startest.</p>
+        </aside>
+      </div>
+      <div class="sprint-card-bottom"><span>✦ Kein Druck. Einfach ausprobieren.</span><button id="saveSprintIdea" type="button">Gedanken als Notiz speichern <span>↗</span></button></div>
+    </section>
+  </div>
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
   <div id="connectionHint" class="connection-hint">Wähle zwei Elemente aus, die du miteinander verbinden möchtest.</div>
   <div id="zoomBadge" class="zoom-badge">100%</div>
   <button id="presentationExit" class="presentation-exit">✕ Präsentation beenden <span>Esc</span></button>
-  <footer class="footer"><span>IdeaBoard © 2026</span><span>Made for creative minds ✦</span></footer>
-
+  <footer class="footer"><span>IdeaBoard © 2026</span><span>MAKE SPACE FOR IDEAS ✳</span></footer>
   <input id="imageInput" type="file" accept="image/*" hidden>
-
-  <dialog id="shapeDialog" class="dialog">
-    <div class="dialog-head"><div><span class="eyebrow">BOARD-ELEMENTE</span><h2>Form hinzufügen</h2></div><button class="icon-button" data-close="shapeDialog">✕</button></div>
-    <p>Wähle eine Form, die deine Idee hervorhebt.</p>
-    <div class="shape-options">
-      <button class="shape-option" data-shape="rect"><span class="shape-preview rect-preview"></span><b>Rechteck</b></button>
-      <button class="shape-option" data-shape="circle"><span class="shape-preview circle-preview"></span><b>Kreis</b></button>
-      <button class="shape-option" data-shape="diamond"><span class="shape-preview diamond-preview"></span><b>Raute</b></button>
-    </div>
-  </dialog>
 
   <dialog id="teamDialog" class="dialog wide-dialog">
     <div class="dialog-head"><div><span class="eyebrow">ZUSAMMENARBEIT</span><h2>Team-Modus verbinden</h2></div><button class="icon-button" data-close="teamDialog">✕</button></div>
-    <p>Verbinde deinen Arbeitsbereich mit Firebase Realtime Database. Andere Personen können mit derselben Konfiguration und Board-ID beitreten.</p>
+    <p>Verbinde deinen Workspace mit Firebase Realtime Database. Andere Personen können mit derselben Konfiguration und Board-ID beitreten.</p>
     <label class="field-label" for="firebaseConfig">Firebase-Konfiguration (JSON)</label>
     <textarea id="firebaseConfig" class="config-input" rows="6" placeholder='{"apiKey":"...","authDomain":"...","databaseURL":"https://...firebaseio.com","projectId":"...","appId":"..."}'></textarea>
-    <label class="field-label" for="teamRoom">Gemeinsame Board-ID</label><input id="teamRoom" class="text-input" placeholder="z. B. studienprojekt-team">
+    <label class="field-label" for="teamRoom">Gemeinsame Board-ID</label>
+    <input id="teamRoom" class="text-input" placeholder="z. B. studienprojekt-team">
     <div class="dialog-actions"><button id="disconnectTeamBtn" class="button ghost">Trennen</button><button id="connectTeamBtn" class="button primary">Verbinden</button></div>
-    <p class="small-note">Sicherheit: Richte in Firebase passende Datenbankregeln ein. Für einen öffentlichen Teamzugang solltest du zusätzlich Anmeldung und Zugriffsrechte ergänzen. Die Firebase-Web-Konfiguration ist kein Admin-Schlüssel.</p>
+    <p class="small-note">Sicherheit: Richte in Firebase passende Datenbankregeln ein. Für einen öffentlichen Teamzugang solltest du zusätzlich Anmeldung und Zugriffsrechte ergänzen.</p>
     <p id="teamMessage" class="team-message" aria-live="polite"></p>
   </dialog>
 
@@ -98,7 +180,6 @@
       </div>
     </article>
   </template>
-
   <template id="shapeTemplate"><article class="board-item shape-item"><div class="shape-inner"><textarea class="shape-text" placeholder="Dein Text"></textarea></div><button class="delete-item shape-delete" type="button" title="Form löschen">×</button></article></template>
   <template id="imageTemplate"><article class="board-item image-item"><div class="image-top drag-handle"><span class="drag-grip">⠿</span><input class="image-caption" placeholder="Bildbeschreibung"><button class="delete-item" type="button" title="Bild löschen">×</button></div><img class="board-image" alt="Hochgeladenes Bild"></article></template>
 
